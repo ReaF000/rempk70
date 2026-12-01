@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Акт выполненных работ и гарантия 30 дней — ПК-Мастер Колпашево</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232563eb'/%3E%3Cpath d='M10 12h20v14H10zM16 31h8m-4-5v5' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root{--bg:#f8fafc;--ink:#0f172a;--muted:#536176;--blue:#2563eb;--blue-dark:#1d4ed8;--line:#dbe3ef;--radius:14px}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5}
+    .toolbar{background:white;border-bottom:1px solid var(--line);padding:14px 20px;position:sticky;top:0;z-index:20}
+    .toolbar-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .back-link{color:var(--blue);text-decoration:none;font-weight:700;font-size:13px}
+    .back-link:hover{text-decoration:underline}
+    .toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 15px;border-radius:9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    .btn:hover{background:#f1f5f9}
+    .btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+    .btn.primary:hover{background:var(--blue-dark)}
+    .editor{max-width:960px;margin:20px auto;padding:0 20px}
+    .editor-card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+    .editor-card h1{margin:0 0 6px;font-size:20px;letter-spacing:-.02em}
+    .editor-card p{margin:0 0 16px;color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:#334155}
+    .field.span-2{grid-column:span 2}
+    .field.span-3{grid-column:1/-1}
+    .field input{font:inherit;font-size:13px;font-weight:400;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:var(--ink)}
+    .work-rows{display:grid;gap:8px;margin-top:4px}
+    .work-input-row{display:grid;grid-template-columns:1fr 120px;gap:8px}
+    .sheet-wrap{max-width:960px;margin:0 auto 40px;padding:0 20px}
+    .sheet{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:24px 28px;box-shadow:0 8px 24px #0f172a08}
+    .act{color:#000;font-size:11.5px;line-height:1.35}
+    .act-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1.5px solid #000;padding-bottom:6px;margin-bottom:8px}
+    .act-title{font-size:13.5px;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+    .act-sub{font-size:10.5px;color:#333;margin-top:2px}
+    .act-meta{text-align:right;font-size:11px;white-space:nowrap}
+    .act-table{width:100%;border-collapse:collapse;margin-bottom:7px}
+    .act-table th,.act-table td{border:1px solid #475569;padding:4px 7px;vertical-align:top;text-align:left}
+    .act-table th{background:#f8fafc;font-weight:700}
+    .act-table td.lbl{width:26%;font-weight:700;background:#f8fafc}
+    .act-table td.num,.act-table th.num{width:34px;text-align:center}
+    .act-table td.price,.act-table th.price{width:110px;text-align:right;white-space:nowrap}
+    .act-terms{font-size:9.8px;line-height:1.3;color:#1e293b;margin:0 0 8px;padding-left:15px}
+    .act-terms li{margin-bottom:2px}
+    .signs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:10px;font-size:11px}
+    .sign-line{border-bottom:1px solid #000;height:18px;margin-top:4px}
+    .sign-hint{font-size:9px;color:#475569;text-align:center}
+    .cut-line{border-top:1px dashed #64748b;margin:18px 0;position:relative;text-align:center}
+    .cut-line span{position:relative;top:-9px;background:white;padding:0 8px;font-size:9px;color:#64748b;text-transform:uppercase;letter-spacing:.08em}
+    .blank{display:inline-block;min-width:110px;border-bottom:1px solid #64748b}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}.field.span-2,.field.span-3{grid-column:auto}.sheet{padding:16px}}
+    @media print{
+      @page{size:A4 portrait;margin:7mm 10mm}
+      body{background:white}
+      .toolbar,.editor{display:none!important}
+      .sheet-wrap{max-width:none;margin:0;padding:0}
+      .sheet{border:0;border-radius:0;box-shadow:none;padding:0}
+      .act{font-size:9.2pt;line-height:1.24}
+      .act-title{font-size:10.8pt}
+      .act-table th,.act-table td{padding:2.5px 6px}
+      .act-table th,.act-table td.lbl{background:none}
+      .act-terms{font-size:7.9pt;line-height:1.2;margin-bottom:6px}
+      .cut-line{margin:10px 0}
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <a class="back-link" href="index.html">← Вернуться на rempk70.ru</a>
+      <div class="toolbar-actions">
+        <button class="btn" type="button" id="clear-btn">Очистить (пустой бланк)</button>
+        <button class="btn primary" type="button" onclick="window.print()">Распечатать / Сохранить PDF (2 экз.)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="editor">
+    <div class="editor-card">
+      <h1>Акт выполненных работ и гарантийный талон</h1>
+      <p>Укажите выполненные работы и суммы — итог посчитается автоматически для обоих экземпляров. Для пустого бланка нажмите «Очистить».</p>
+      <div class="grid">
+        <label class="field">Номер акта<input type="text" data-input="docNum" id="docNum"></label>
+        <label class="field">Дата<input type="text" data-input="docDate" id="docDate"></label>
+        <label class="field">Населённый пункт<input type="text" data-input="city" value="г. Колпашево"></label>
+        <label class="field span-2">ФИО Заказчика<input type="text" data-input="clientName" placeholder="Иванов Иван Иванович"></label>
+        <label class="field">Телефон Заказчика<input type="text" data-input="clientPhone" placeholder="+7 (___) ___-__-__"></label>
+        <label class="field span-3">Обслуженное устройство (модель, серийный номер)<input type="text" data-input="device" placeholder="Ноутбук Lenovo IdeaPad 3, S/N: ..."></label>
+        <div class="field span-3">Выполненные работы, комплектующие и выезд (наименование и цена в ₽)
+          <div class="work-rows">
+            <div class="work-input-row"><input type="text" class="work-name" placeholder="1. Например: Установка Windows 10/11 под ключ"><input type="number" class="work-cost" placeholder="1300"></div>
+            <div class="work-input-row"><input type="text" class="work-name" placeholder="2. Например: Чистка ноутбука от пыли + Arctic MX-4"><input type="number" class="work-cost" placeholder="1500"></div>
+            <div class="work-input-row"><input type="text" class="work-name" placeholder="3. Например: Скидка за комплексное ТО ноутбука"><input type="number" class="work-cost" placeholder="-500"></div>
+            <div class="work-input-row"><input type="text" class="work-name" placeholder="4. Дополнительная услуга / деталь / выезд"><input type="number" class="work-cost" placeholder="0"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-wrap">
+    <div class="sheet">
+      <div class="act" id="act-template">
+        <div class="act-head">
+          <div>
+            <div class="act-title">Акт выполненных работ (гарантийный талон) № <span data-bind="docNum"></span></div>
+            <div class="act-sub"><strong>Исполнитель:</strong> Романов Евгений Юрьевич (самозанятый, плательщик НПД), ИНН 700704177701, тел. +7 (952) 155-27-81, rempk70.ru</div>
+          </div>
+          <div class="act-meta">
+            <div><span data-bind="city">г. Колпашево</span></div>
+            <div>Дата: <span data-bind="docDate"></span></div>
+            <div><strong class="copy-label">Экземпляр Заказчика</strong></div>
+          </div>
+        </div>
+
+        <table class="act-table">
+          <tr><td class="lbl">Заказчик (ФИО, телефон)</td><td><span data-bind="clientInfo"></span></td></tr>
+          <tr><td class="lbl">Устройство</td><td><span data-bind="device"></span></td></tr>
+        </table>
+
+        <table class="act-table">
+          <thead>
+            <tr><th class="num">№</th><th>Наименование выполненных работ / установленных комплектующих</th><th class="price">Сумма, ₽</th></tr>
+          </thead>
+          <tbody data-bind="rows">
+            <tr><td class="num">1</td><td>&nbsp;</td><td class="price">&nbsp;</td></tr>
+            <tr><td class="num">2</td><td>&nbsp;</td><td class="price">&nbsp;</td></tr>
+            <tr><td class="num">3</td><td>&nbsp;</td><td class="price">&nbsp;</td></tr>
+            <tr><td class="num">4</td><td>&nbsp;</td><td class="price">&nbsp;</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2" style="text-align:right;font-weight:700">Итого к оплате:</td><td class="price" style="font-weight:800"><span data-bind="total"></span></td></tr>
+          </tfoot>
+        </table>
+
+        <ol class="act-terms">
+          <li><strong>Гарантия 30 дней:</strong> на выполненные работы предоставляется гарантия 30 (тридцать) календарных дней с даты подписания акта. На новые комплектующие действует гарантия производителя/поставщика.</li>
+          <li>Гарантия не распространяется на повторное заражение вирусами, сбои ПО по вине пользователя, механические повреждения, попадание жидкости, перепады напряжения и узлы, не подвергавшиеся ремонту.</li>
+          <li>Работы выполнены в полном объёме, техника проверена в присутствии Заказчика и находится в исправном состоянии. Заказчик претензий по качеству работ и внешнему виду устройства не имеет.</li>
+        </ol>
+
+        <div class="signs">
+          <div>
+            <div><strong>Работу сдал (Исполнитель):</strong></div>
+            <div class="sign-line"></div>
+            <div class="sign-hint">подпись / Романов Е. Ю.</div>
+          </div>
+          <div>
+            <div><strong>Работу принял, претензий не имею (Заказчик):</strong></div>
+            <div class="sign-line"></div>
+            <div class="sign-hint">подпись / расшифровка ФИО</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cut-line"><span>Линия отреза · Второй экземпляр</span></div>
+      <div id="copy-slot"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const defaultDate = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
+      const defaultNum = `АР-${pad(now.getDate())}${pad(now.getMonth() + 1)}-1`;
+      const money = v => new Intl.NumberFormat('ru-RU').format(v);
+
+      const firstAct = document.getElementById('act-template');
+      const secondAct = firstAct.cloneNode(true);
+      secondAct.removeAttribute('id');
+      secondAct.querySelector('.copy-label').textContent = 'Экземпляр Исполнителя';
+      document.getElementById('copy-slot').appendChild(secondAct);
+
+      document.getElementById('docNum').value = defaultNum;
+      document.getElementById('docDate').value = defaultDate;
+
+      function setBind(key, val, blankWidth = 140) {
+        document.querySelectorAll(`[data-bind="${key}"]`).forEach(el => {
+          if (val && val.trim()) {
+            el.textContent = val.trim();
+          } else {
+            el.innerHTML = `<span class="blank" style="min-width:${blankWidth}px"></span>`;
+          }
+        });
+      }
+
+      function sync() {
+        const getVal = name => (document.querySelector(`[data-input="${name}"]`)?.value || '').trim();
+        setBind('docNum', getVal('docNum'), 65);
+        setBind('docDate', getVal('docDate'), 80);
+        setBind('city', getVal('city'), 90);
+        setBind('clientInfo', [getVal('clientName'), getVal('clientPhone')].filter(Boolean).join(', '), 260);
+        setBind('device', getVal('device'), 260);
+
+        const names = Array.from(document.querySelectorAll('.work-name'));
+        const costs = Array.from(document.querySelectorAll('.work-cost'));
+        let sum = 0;
+        let hasAny = false;
+
+        const rowsHtml = names.map((input, idx) => {
+          const title = input.value.trim();
+          const rawCost = costs[idx].value.trim();
+          const numCost = Number(rawCost);
+          if (title || rawCost !== '') hasAny = true;
+          if (rawCost !== '' && Number.isFinite(numCost)) sum += numCost;
+          const costCell = rawCost !== '' && Number.isFinite(numCost) ? `${money(numCost)} ₽` : '&nbsp;';
+          return `<tr><td class="num">${idx + 1}</td><td>${title ? title.replace(/</g, '&lt;') : '&nbsp;'}</td><td class="price">${costCell}</td></tr>`;
+        }).join('');
+
+        document.querySelectorAll('[data-bind="rows"]').forEach(tbody => { tbody.innerHTML = rowsHtml; });
+        document.querySelectorAll('[data-bind="total"]').forEach(el => {
+          el.innerHTML = hasAny ? `${money(sum)} ₽` : '<span class="blank" style="min-width:75px"></span>';
+        });
+      }
+
+      document.querySelectorAll('[data-input], .work-name, .work-cost').forEach(el => {
+        el.addEventListener('input', sync);
+      });
+
+      document.getElementById('clear-btn').addEventListener('click', () => {
+        document.querySelectorAll('[data-input]').forEach(el => {
+          if (el.dataset.input === 'city') el.value = 'г. Колпашево';
+          else if (el.dataset.input === 'docDate') el.value = defaultDate;
+          else el.value = '';
+        });
+        document.querySelectorAll('.work-name, .work-cost').forEach(el => { el.value = ''; });
+        sync();
+      });
+
+      sync();
+    })();
+  </script>
+</body>
+</html>

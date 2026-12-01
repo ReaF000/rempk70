@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Акт приёма-передачи оборудования в ремонт — ПК-Мастер Колпашево</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232563eb'/%3E%3Cpath d='M10 12h20v14H10zM16 31h8m-4-5v5' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root{--bg:#f8fafc;--ink:#0f172a;--muted:#536176;--blue:#2563eb;--blue-dark:#1d4ed8;--line:#dbe3ef;--radius:14px}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5}
+    .toolbar{background:white;border-bottom:1px solid var(--line);padding:14px 20px;position:sticky;top:0;z-index:20}
+    .toolbar-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .back-link{color:var(--blue);text-decoration:none;font-weight:700;font-size:13px}
+    .back-link:hover{text-decoration:underline}
+    .toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 15px;border-radius:9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    .btn:hover{background:#f1f5f9}
+    .btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+    .btn.primary:hover{background:var(--blue-dark)}
+    .editor{max-width:960px;margin:20px auto;padding:0 20px}
+    .editor-card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+    .editor-card h1{margin:0 0 6px;font-size:20px;letter-spacing:-.02em}
+    .editor-card p{margin:0 0 16px;color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:#334155}
+    .field.span-2{grid-column:span 2}
+    .field.span-3{grid-column:1/-1}
+    .field input,.field select{font:inherit;font-size:13px;font-weight:400;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:var(--ink)}
+    .checks{display:flex;flex-wrap:wrap;gap:12px;padding-top:4px;font-weight:400}
+    .checks label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+    .sheet-wrap{max-width:960px;margin:0 auto 40px;padding:0 20px}
+    .sheet{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:24px 28px;box-shadow:0 8px 24px #0f172a08}
+    .act{color:#000;font-size:11.5px;line-height:1.35}
+    .act-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1.5px solid #000;padding-bottom:6px;margin-bottom:8px}
+    .act-title{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+    .act-sub{font-size:10.5px;color:#333;margin-top:2px}
+    .act-meta{text-align:right;font-size:11px;white-space:nowrap}
+    .act-table{width:100%;border-collapse:collapse;margin-bottom:7px}
+    .act-table td{border:1px solid #475569;padding:4px 7px;vertical-align:top}
+    .act-table td.lbl{width:28%;font-weight:700;background:#f8fafc}
+    .act-terms{font-size:9.8px;line-height:1.3;color:#1e293b;margin:0 0 8px;padding-left:15px}
+    .act-terms li{margin-bottom:2px}
+    .signs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:10px;font-size:11px}
+    .sign-line{border-bottom:1px solid #000;height:18px;margin-top:4px}
+    .sign-hint{font-size:9px;color:#475569;text-align:center}
+    .cut-line{border-top:1px dashed #64748b;margin:18px 0;position:relative;text-align:center}
+    .cut-line span{position:relative;top:-9px;background:white;padding:0 8px;font-size:9px;color:#64748b;text-transform:uppercase;letter-spacing:.08em}
+    .blank{display:inline-block;min-width:110px;border-bottom:1px solid #64748b}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}.field.span-2,.field.span-3{grid-column:auto}.sheet{padding:16px}}
+    @media print{
+      @page{size:A4 portrait;margin:7mm 10mm}
+      body{background:white}
+      .toolbar,.editor{display:none!important}
+      .sheet-wrap{max-width:none;margin:0;padding:0}
+      .sheet{border:0;border-radius:0;box-shadow:none;padding:0}
+      .act{font-size:9.3pt;line-height:1.25}
+      .act-title{font-size:11pt}
+      .act-table td{padding:3px 6px}
+      .act-table td.lbl{background:none}
+      .act-terms{font-size:8pt;line-height:1.22;margin-bottom:6px}
+      .cut-line{margin:11px 0}
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <a class="back-link" href="index.html">← Вернуться на rempk70.ru</a>
+      <div class="toolbar-actions">
+        <button class="btn" type="button" id="clear-btn">Очистить (пустой бланк)</button>
+        <button class="btn primary" type="button" onclick="window.print()">Распечатать / Сохранить PDF (2 экз.)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="editor">
+    <div class="editor-card">
+      <h1>Акт приёма-передачи оборудования в ремонт</h1>
+      <p>Заполните поля для автоподстановки в оба экземпляра или оставьте пустыми, чтобы распечатать бланк для заполнения ручкой.</p>
+      <div class="grid">
+        <label class="field">Номер акта<input type="text" data-input="docNum" id="docNum"></label>
+        <label class="field">Дата<input type="text" data-input="docDate" id="docDate"></label>
+        <label class="field">Населённый пункт<input type="text" data-input="city" value="г. Колпашево"></label>
+        <label class="field span-2">ФИО Заказчика<input type="text" data-input="clientName" placeholder="Иванов Иван Иванович"></label>
+        <label class="field">Телефон Заказчика<input type="text" data-input="clientPhone" placeholder="+7 (___) ___-__-__"></label>
+        <label class="field span-2">Тип, марка и модель устройства<input type="text" data-input="device" placeholder="Ноутбук ASUS VivoBook 15"></label>
+        <label class="field">Серийный номер (S/N)<input type="text" data-input="serial" placeholder="Указан на наклейке снизу"></label>
+        <div class="field span-3">Комплектация при передаче
+          <div class="checks">
+            <label><input type="checkbox" class="kit-cb" value="Блок питания (зарядное устройство)"> Блок питания</label>
+            <label><input type="checkbox" class="kit-cb" value="Сетевой кабель"> Сетевой кабель</label>
+            <label><input type="checkbox" class="kit-cb" value="Сумка / чехол"> Сумка / чехол</label>
+            <label><input type="checkbox" class="kit-cb" value="Мышь / USB-ресивер"> Мышь</label>
+            <label><input type="checkbox" class="kit-cb" value="Без комплекта (только устройство)"> Без комплекта</label>
+          </div>
+        </div>
+        <label class="field span-3">Внешний вид и видимые повреждения<input type="text" data-input="condition" placeholder="Потёртости корпуса, царапины, сколы, отсутствие винтов (или: без видимых повреждений)"></label>
+        <label class="field span-2">Заявленная неисправность / задача<input type="text" data-input="problem" placeholder="Не включается / перегрев и чистка / установка SSD и Windows"></label>
+        <label class="field">Предварительная сумма и срок<input type="text" data-input="estimate" placeholder="2 300 ₽, 1–2 дня"></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-wrap">
+    <div class="sheet" id="print-sheet">
+      <div class="act" id="act-template">
+        <div class="act-head">
+          <div>
+            <div class="act-title">Акт приёма-передачи оборудования в ремонт № <span data-bind="docNum"></span></div>
+            <div class="act-sub"><strong>Исполнитель:</strong> Романов Евгений Юрьевич (самозанятый, плательщик НПД), ИНН 700704177701, тел. +7 (952) 155-27-81, rempk70.ru</div>
+          </div>
+          <div class="act-meta">
+            <div><span data-bind="city">г. Колпашево</span></div>
+            <div>Дата: <span data-bind="docDate"></span></div>
+            <div><strong class="copy-label">Экземпляр Заказчика</strong></div>
+          </div>
+        </div>
+
+        <table class="act-table">
+          <tr><td class="lbl">Заказчик (ФИО, телефон)</td><td><span data-bind="clientInfo"></span></td></tr>
+          <tr><td class="lbl">Оборудование / S/N</td><td><span data-bind="deviceInfo"></span></td></tr>
+          <tr><td class="lbl">Комплектация</td><td><span data-bind="kit"></span></td></tr>
+          <tr><td class="lbl">Внешний вид, дефекты</td><td><span data-bind="condition"></span></td></tr>
+          <tr><td class="lbl">Заявленная неисправность</td><td><span data-bind="problem"></span></td></tr>
+          <tr><td class="lbl">Предварительная цена и срок</td><td><span data-bind="estimate"></span></td></tr>
+        </table>
+
+        <ol class="act-terms">
+          <li>При приёме техники в нерабочем состоянии (не включается, отсутствует изображение) проверка исправности матрицы, клавиатуры, аккумулятора, портов и накопителей проводится после восстановления запуска устройства.</li>
+          <li>Исполнитель не несёт ответственности за сохранность пользовательских файлов, если услуга «Сохранение и перенос данных» не указана в настоящем акте, а также за установленное ранее нелицензионное ПО.</li>
+          <li>Окончательная стоимость работ и комплектующих согласуется с Заказчиком до начала ремонта. Выдача техники производится при предъявлении данного акта.</li>
+        </ol>
+
+        <div class="signs">
+          <div>
+            <div><strong>Оборудование сдал (Заказчик):</strong></div>
+            <div class="sign-line"></div>
+            <div class="sign-hint">подпись / расшифровка ФИО</div>
+          </div>
+          <div>
+            <div><strong>Оборудование принял (Исполнитель):</strong></div>
+            <div class="sign-line"></div>
+            <div class="sign-hint">подпись / Романов Е. Ю.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cut-line"><span>Линия отреза · Второй экземпляр</span></div>
+      <div id="copy-slot"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const defaultDate = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
+      const defaultNum = `АП-${pad(now.getDate())}${pad(now.getMonth() + 1)}-1`;
+
+      const firstAct = document.getElementById('act-template');
+      const secondAct = firstAct.cloneNode(true);
+      secondAct.removeAttribute('id');
+      secondAct.querySelector('.copy-label').textContent = 'Экземпляр Исполнителя';
+      document.getElementById('copy-slot').appendChild(secondAct);
+
+      const docNumInput = document.getElementById('docNum');
+      const docDateInput = document.getElementById('docDate');
+      docNumInput.value = defaultNum;
+      docDateInput.value = defaultDate;
+
+      function setBind(key, val, blankWidth = 140) {
+        document.querySelectorAll(`[data-bind="${key}"]`).forEach(el => {
+          if (val && val.trim()) {
+            el.textContent = val.trim();
+          } else {
+            el.innerHTML = `<span class="blank" style="min-width:${blankWidth}px"></span>`;
+          }
+        });
+      }
+
+      function sync() {
+        const getVal = name => (document.querySelector(`[data-input="${name}"]`)?.value || '').trim();
+        setBind('docNum', getVal('docNum'), 65);
+        setBind('docDate', getVal('docDate'), 80);
+        setBind('city', getVal('city'), 90);
+
+        const cName = getVal('clientName');
+        const cPhone = getVal('clientPhone');
+        setBind('clientInfo', [cName, cPhone].filter(Boolean).join(', '), 260);
+
+        const dev = getVal('device');
+        const ser = getVal('serial');
+        setBind('deviceInfo', [dev, ser ? `S/N: ${ser}` : ''].filter(Boolean).join(' · '), 260);
+
+        const kits = Array.from(document.querySelectorAll('.kit-cb:checked')).map(cb => cb.value);
+        setBind('kit', kits.join(', '), 260);
+
+        setBind('condition', getVal('condition'), 260);
+        setBind('problem', getVal('problem'), 260);
+        setBind('estimate', getVal('estimate'), 180);
+      }
+
+      document.querySelectorAll('[data-input], .kit-cb').forEach(el => {
+        el.addEventListener('input', sync);
+        el.addEventListener('change', sync);
+      });
+
+      document.getElementById('clear-btn').addEventListener('click', () => {
+        document.querySelectorAll('[data-input]').forEach(el => {
+          if (el.dataset.input === 'city') el.value = 'г. Колпашево';
+          else if (el.dataset.input === 'docDate') el.value = defaultDate;
+          else el.value = '';
+        });
+        document.querySelectorAll('.kit-cb').forEach(cb => { cb.checked = false; });
+        sync();
+      });
+
+      sync();
+    })();
+  </script>
+</body>
+</html>
