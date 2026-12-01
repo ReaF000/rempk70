@@ -18,17 +18,21 @@
     .btn:hover{background:#f1f5f9}
     .btn.primary{background:var(--blue);border-color:var(--blue);color:white}
     .btn.primary:hover{background:var(--blue-dark)}
+    .btn.small{padding:7px 12px;font-size:12px;margin-top:8px;align-self:flex-start}
     .editor{max-width:960px;margin:20px auto;padding:0 20px}
     .editor-card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
     .editor-card h1{margin:0 0 6px;font-size:20px;letter-spacing:-.02em}
     .editor-card p{margin:0 0 16px;color:var(--muted);font-size:13px}
+    .calc-banner{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:10px 14px;border-radius:9px;font-size:12.5px;font-weight:600;margin-bottom:16px}
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
     .field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:#334155}
     .field.span-2{grid-column:span 2}
     .field.span-3{grid-column:1/-1}
     .field input{font:inherit;font-size:13px;font-weight:400;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:var(--ink)}
     .work-rows{display:grid;gap:8px;margin-top:4px}
-    .work-input-row{display:grid;grid-template-columns:1fr 120px;gap:8px}
+    .work-input-row{display:grid;grid-template-columns:1fr 120px 36px;gap:8px;align-items:center}
+    .row-del{height:38px;border:1px solid #cbd5e1;background:white;color:#64748b;border-radius:8px;font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center}
+    .row-del:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
     .sheet-wrap{max-width:960px;margin:0 auto 40px;padding:0 20px}
     .sheet{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:24px 28px;box-shadow:0 8px 24px #0f172a08}
     .act{color:#000;font-size:11.5px;line-height:1.35}
@@ -50,19 +54,20 @@
     .cut-line{border-top:1px dashed #64748b;margin:18px 0;position:relative;text-align:center}
     .cut-line span{position:relative;top:-9px;background:white;padding:0 8px;font-size:9px;color:#64748b;text-transform:uppercase;letter-spacing:.08em}
     .blank{display:inline-block;min-width:110px;border-bottom:1px solid #64748b}
-    @media(max-width:720px){.grid{grid-template-columns:1fr}.field.span-2,.field.span-3{grid-column:auto}.sheet{padding:16px}}
+    [hidden]{display:none!important}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}.field.span-2,.field.span-3{grid-column:auto}.sheet{padding:16px}.work-input-row{grid-template-columns:1fr 96px 34px}}
     @media print{
-      @page{size:A4 portrait;margin:7mm 10mm}
+      @page{size:A4 portrait;margin:6mm 10mm}
       body{background:white}
       .toolbar,.editor{display:none!important}
       .sheet-wrap{max-width:none;margin:0;padding:0}
       .sheet{border:0;border-radius:0;box-shadow:none;padding:0}
-      .act{font-size:9.2pt;line-height:1.24}
-      .act-title{font-size:10.8pt}
-      .act-table th,.act-table td{padding:2.5px 6px}
+      .act{font-size:8.9pt;line-height:1.22}
+      .act-title{font-size:10.5pt}
+      .act-table th,.act-table td{padding:2px 6px}
       .act-table th,.act-table td.lbl{background:none}
-      .act-terms{font-size:7.9pt;line-height:1.2;margin-bottom:6px}
-      .cut-line{margin:10px 0}
+      .act-terms{font-size:7.8pt;line-height:1.18;margin-bottom:5px}
+      .cut-line{margin:9px 0}
     }
   </style>
 </head>
@@ -81,6 +86,7 @@
     <div class="editor-card">
       <h1>Акт выполненных работ и гарантийный талон</h1>
       <p>Укажите выполненные работы и суммы — итог посчитается автоматически для обоих экземпляров. Для пустого бланка нажмите «Очистить».</p>
+      <div class="calc-banner" id="calc-banner" hidden>Услуги и стоимость перенесены из калькулятора. Укажите ФИО, телефон и модель устройства перед печатью.</div>
       <div class="grid">
         <label class="field">Номер акта<input type="text" data-input="docNum" id="docNum"></label>
         <label class="field">Дата<input type="text" data-input="docDate" id="docDate"></label>
@@ -89,12 +95,8 @@
         <label class="field">Телефон Заказчика<input type="text" data-input="clientPhone" placeholder="+7 (___) ___-__-__"></label>
         <label class="field span-3">Обслуженное устройство (модель, серийный номер)<input type="text" data-input="device" placeholder="Ноутбук Lenovo IdeaPad 3, S/N: ..."></label>
         <div class="field span-3">Выполненные работы, комплектующие и выезд (наименование и цена в ₽)
-          <div class="work-rows">
-            <div class="work-input-row"><input type="text" class="work-name" placeholder="1. Например: Установка Windows 10/11 под ключ"><input type="number" class="work-cost" placeholder="1300"></div>
-            <div class="work-input-row"><input type="text" class="work-name" placeholder="2. Например: Чистка ноутбука от пыли + Arctic MX-4"><input type="number" class="work-cost" placeholder="1500"></div>
-            <div class="work-input-row"><input type="text" class="work-name" placeholder="3. Например: Скидка за комплексное ТО ноутбука"><input type="number" class="work-cost" placeholder="-500"></div>
-            <div class="work-input-row"><input type="text" class="work-name" placeholder="4. Дополнительная услуга / деталь / выезд"><input type="number" class="work-cost" placeholder="0"></div>
-          </div>
+          <div class="work-rows" id="work-rows-container"></div>
+          <button class="btn small" type="button" id="add-row-btn">+ Добавить строку</button>
         </div>
       </div>
     </div>
@@ -124,12 +126,7 @@
           <thead>
             <tr><th class="num">№</th><th>Наименование выполненных работ / установленных комплектующих</th><th class="price">Сумма, ₽</th></tr>
           </thead>
-          <tbody data-bind="rows">
-            <tr><td class="num">1</td><td>&nbsp;</td><td class="price">&nbsp;</td></tr>
-            <tr><td class="num">2</td><td>&nbsp;</td><td class="price">&nbsp;</td></tr>
-            <tr><td class="num">3</td><td>&nbsp;</td><td class="price">&nbsp;</td></tr>
-            <tr><td class="num">4</td><td>&nbsp;</td><td class="price">&nbsp;</td></tr>
-          </tbody>
+          <tbody data-bind="rows"></tbody>
           <tfoot>
             <tr><td colspan="2" style="text-align:right;font-weight:700">Итого к оплате:</td><td class="price" style="font-weight:800"><span data-bind="total"></span></td></tr>
           </tfoot>
@@ -167,6 +164,7 @@
       const defaultDate = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
       const defaultNum = `АР-${pad(now.getDate())}${pad(now.getMonth() + 1)}-1`;
       const money = v => new Intl.NumberFormat('ru-RU').format(v);
+      const escapeHtml = str => str.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
       const firstAct = document.getElementById('act-template');
       const secondAct = firstAct.cloneNode(true);
@@ -174,8 +172,50 @@
       secondAct.querySelector('.copy-label').textContent = 'Экземпляр Исполнителя';
       document.getElementById('copy-slot').appendChild(secondAct);
 
+      const rowsContainer = document.getElementById('work-rows-container');
+      const calcBanner = document.getElementById('calc-banner');
       document.getElementById('docNum').value = defaultNum;
       document.getElementById('docDate').value = defaultDate;
+
+      function createWorkRow(name = '', cost = '') {
+        const row = document.createElement('div');
+        row.className = 'work-input-row';
+
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.className = 'work-name';
+        nameInput.placeholder = 'Наименование работы или комплектующих';
+        nameInput.value = name;
+
+        const costInput = document.createElement('input');
+        costInput.type = 'number';
+        costInput.className = 'work-cost';
+        costInput.placeholder = '0';
+        costInput.value = cost !== '' && cost !== null && cost !== undefined ? String(cost) : '';
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'row-del';
+        delBtn.title = 'Удалить строку';
+        delBtn.setAttribute('aria-label', 'Удалить строку');
+        delBtn.textContent = '×';
+        delBtn.addEventListener('click', () => {
+          row.remove();
+          if (!rowsContainer.children.length) createWorkRow();
+          sync();
+        });
+
+        nameInput.addEventListener('input', sync);
+        costInput.addEventListener('input', sync);
+
+        row.append(nameInput, costInput, delBtn);
+        rowsContainer.appendChild(row);
+      }
+
+      function setDefaultRows(count = 4) {
+        rowsContainer.innerHTML = '';
+        for (let i = 0; i < count; i++) createWorkRow();
+      }
 
       function setBind(key, val, blankWidth = 140) {
         document.querySelectorAll(`[data-bind="${key}"]`).forEach(el => {
@@ -195,19 +235,26 @@
         setBind('clientInfo', [getVal('clientName'), getVal('clientPhone')].filter(Boolean).join(', '), 260);
         setBind('device', getVal('device'), 260);
 
-        const names = Array.from(document.querySelectorAll('.work-name'));
-        const costs = Array.from(document.querySelectorAll('.work-cost'));
+        const rowEls = Array.from(rowsContainer.querySelectorAll('.work-input-row'));
         let sum = 0;
         let hasAny = false;
 
-        const rowsHtml = names.map((input, idx) => {
-          const title = input.value.trim();
-          const rawCost = costs[idx].value.trim();
+        const filledRows = rowEls.map(row => {
+          const title = row.querySelector('.work-name').value.trim();
+          const rawCost = row.querySelector('.work-cost').value.trim();
           const numCost = Number(rawCost);
           if (title || rawCost !== '') hasAny = true;
           if (rawCost !== '' && Number.isFinite(numCost)) sum += numCost;
-          const costCell = rawCost !== '' && Number.isFinite(numCost) ? `${money(numCost)} ₽` : '&nbsp;';
-          return `<tr><td class="num">${idx + 1}</td><td>${title ? title.replace(/</g, '&lt;') : '&nbsp;'}</td><td class="price">${costCell}</td></tr>`;
+          return { title, rawCost, numCost };
+        });
+
+        const displayRows = hasAny
+          ? filledRows.filter(item => item.title || item.rawCost !== '')
+          : filledRows;
+
+        const rowsHtml = displayRows.map((item, idx) => {
+          const costCell = item.rawCost !== '' && Number.isFinite(item.numCost) ? `${money(item.numCost)} ₽` : '&nbsp;';
+          return `<tr><td class="num">${idx + 1}</td><td>${item.title ? escapeHtml(item.title) : '&nbsp;'}</td><td class="price">${costCell}</td></tr>`;
         }).join('');
 
         document.querySelectorAll('[data-bind="rows"]').forEach(tbody => { tbody.innerHTML = rowsHtml; });
@@ -216,8 +263,35 @@
         });
       }
 
-      document.querySelectorAll('[data-input], .work-name, .work-cost').forEach(el => {
+      function loadFromCalculatorHash() {
+        const hash = window.location.hash || '';
+        if (!hash.startsWith('#calc=')) return false;
+        try {
+          const parsed = JSON.parse(decodeURIComponent(hash.slice(6)));
+          if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.items) || !parsed.items.length) return false;
+          if (typeof parsed.city === 'string' && parsed.city.trim()) {
+            document.querySelector('[data-input="city"]').value = parsed.city.trim();
+          }
+          rowsContainer.innerHTML = '';
+          parsed.items.forEach(item => {
+            if (item && typeof item.name === 'string') {
+              createWorkRow(item.name, Number.isFinite(Number(item.cost)) ? Number(item.cost) : '');
+            }
+          });
+          calcBanner.hidden = false;
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      document.querySelectorAll('[data-input]').forEach(el => {
         el.addEventListener('input', sync);
+      });
+
+      document.getElementById('add-row-btn').addEventListener('click', () => {
+        createWorkRow();
+        sync();
       });
 
       document.getElementById('clear-btn').addEventListener('click', () => {
@@ -226,10 +300,17 @@
           else if (el.dataset.input === 'docDate') el.value = defaultDate;
           else el.value = '';
         });
-        document.querySelectorAll('.work-name, .work-cost').forEach(el => { el.value = ''; });
+        calcBanner.hidden = true;
+        setDefaultRows(4);
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
         sync();
       });
 
+      if (!loadFromCalculatorHash()) {
+        setDefaultRows(4);
+      }
       sync();
     })();
   </script>
